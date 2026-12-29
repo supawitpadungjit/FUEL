@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คำนวณค่าน้ำมันรถ</title>
+<meta name="claude:search" content="เครื่องคำนวณค่าน้ำมันรถภาษาไทย ใส่ระยะทาง อัตราสิ้นเปลือง และราคาน้ำมัน แล้วดูค่าน้ำมันรวม จำนวนลิตร และค่าใช้จ่ายต่อกิโลเมตร หน้าตาคล้ายจอตู้จ่ายน้ำมัน Fuel cost calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e8eef0;--card:#fff;--ink:#132a33;--mut:#546a73;--line:#b9c8ce;--pump:#0f4c5c;--lcd:#c9f2c7;--on:#10301c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c171b;--card:#14252b;--ink:#e6f0f2;--mut:#9bb0b8;--line:#35505a;--pump:#1b6274}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c171b;--card:#14252b;--ink:#e6f0f2;--mut:#9bb0b8;--line:#35505a;--pump:#1b6274}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",sans-serif}
+main{max-width:26rem;margin:0 auto;padding:1.25rem}
+h1{font-size:1.4rem;margin:.25rem 0 1rem}
+.pump{background:var(--pump);color:#fff;border-radius:18px 18px 6px 6px;padding:1rem}
+.lcd{background:var(--lcd);color:var(--on);border-radius:8px;padding:.6rem .9rem;text-align:right;font-family:"Chakra Petch",sans-serif}
+.lcd b{display:block;font-size:2.8rem;line-height:1.2;overflow-wrap:anywhere}
+.sub{display:flex;justify-content:space-between;gap:.5rem;margin-top:.75rem;flex-wrap:wrap}
+form{background:var(--card);padding:1rem;border-radius:6px 6px 18px 18px;margin-top:.4rem}
+label{display:block;font-weight:600;margin:.75rem 0 .3rem}
+.f{display:flex;align-items:center;border:2px solid var(--line);border-radius:10px;padding-right:.75rem;color:var(--mut)}
+.f:focus-within{border-color:#2a93ad}
+input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:500 1.4rem "Chakra Petch",sans-serif;padding:.6rem .75rem}
+button{width:100%;margin-top:1.1rem;padding:.7rem;border:2px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:600 1rem "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>คำนวณค่าน้ำมันรถ</h1>
+<section class="pump" aria-live="polite">
+ <div class="lcd">ค่าน้ำมันรวม (บาท)<b id="total">0.00</b></div>
+ <div class="sub"><span>ใช้น้ำมัน <strong id="lit">0.00</strong> ลิตร</span><span>ตก กม. ละ <strong id="per">0.00</strong> บาท</span></div>
+</section>
+<form id="form">
+ <label for="d">ระยะทางรวม</label><div class="f"><input id="d" type="number" inputmode="decimal" min="0" step="any">กม.</div>
+ <label for="e">อัตราสิ้นเปลือง</label><div class="f"><input id="e" type="number" inputmode="decimal" min="0" step="any">กม./ลิตร</div>
+ <label for="p">ราคาน้ำมัน</label><div class="f"><input id="p" type="number" inputmode="decimal" min="0" step="any">บาท/ลิตร</div>
+ <button type="reset">ล้างค่า</button>
+</form>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const d=+$('d').value,e=+$('e').value,p=+$('p').value;
+ const l=d>0&&e>0?d/e:0, pr=p>0?p:0;
+ $('lit').textContent=fmt(l);
+ $('total').textContent=fmt(l*pr);
+ $('per').textContent=fmt(e>0?pr/e:0);
+}
+$('form').addEventListener('input',calc);
+$('form').addEventListener('reset',()=>setTimeout(calc));
+$('form').addEventListener('submit',ev=>ev.preventDefault());
+</script>
+</body>
+</html>
